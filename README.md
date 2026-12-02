@@ -1,4 +1,4 @@
-File
+INFORMATION
 | File | Columns and meaning|
 |----------|----------|
 | `orders.csv` (raw, deliberately dirty)     | `order\_id` identifier; `customer\_id` joins to `customers.csv`; `restaurant\_id` joins to `restaurants.csv`; `order\_ts` order time, stored as text in two formats (`YYYY-MM-DD HH:MM` and `DD/MM/YYYY HH:MM`); `city` with inconsistent case, stray spaces and the spelling "Bangalore"; `items` number of items; `order\_value\_inr` basket value in Indian Rupees, some rows stored as text such as `INR 1,240`; `distance\_km` restaurant-to-customer distance; `prep\_time\_min` kitchen preparation time; `rider\_load` orders already assigned to the rider; `weather` (`clear`, `rain`, `heavy\_rain`, or the text `NA`); `payment\_mode`; `promo\_used` (0/1); `delivery\_time\_min` target of Part B, Stage 1 (ETA); `cancelled` (0/1) target of Part B, Stage 2 (cancellation risk); `refund\_issued` (0/1) recorded after the order outcome.    |

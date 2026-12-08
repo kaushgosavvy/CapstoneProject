@@ -1,0 +1,10 @@
+[
+  {"question": "Do you deliver to London?", "type": "near_domain"},
+  {"question": "Can I schedule a food order seven days in advance?", "type": "near_domain"},
+  {"question": "Do you offer a student discount on monthly memberships?", "type": "near_domain"},
+  {"question": "Can I tip the delivery partner in cash after delivery?", "type": "near_domain"},
+  {"question": "What is the capital of France?", "type": "far_domain"},
+  {"question": "How do I solve a quadratic equation?", "type": "far_domain"},
+  {"question": "What is the boiling point of water at sea level?", "type": "far_domain"},
+  {"question": "Who wrote the novel Pride and Prejudice?", "type": "far_domain"}
+]

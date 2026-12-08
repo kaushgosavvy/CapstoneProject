@@ -1,1 +1,7 @@
 projenv
+.projenv
+.env
+chroma_store/
+__pycache__/
+logs/predictions.jsonl
+.pytest_cache/

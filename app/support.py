@@ -9,7 +9,7 @@ RERANK_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 CHROMA_DIR = "chroma_store"
 COLLECTION_NAME = "help_center"
 REFUSAL_MSG = "I don't have information about that. Please contact support."
-USE_LOCAL_LLM = True  # Set True to use Qwen/Qwen2.5-0.5B-Instruct on CPU
+USE_LOCAL_LLM = False  # Set True to use Qwen/Qwen2.5-0.5B-Instruct on CPU
 
 _embedder = None
 _collection = None

@@ -1,7 +1,10 @@
-projenv
-.projenv
-.env
-chroma_store/
 __pycache__/
-logs/predictions.jsonl
+*.py[cod]
+*$py.class
+.projenv/
+projenv/
+env/
 .pytest_cache/
+chroma_store/
+logs/predictions.jsonl
+.DS_Store

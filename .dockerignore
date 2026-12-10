@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.venv/
+venv/
+env/
+.pytest_cache/
+chroma_store/
+logs/
+reports/
+docs/
+tests/
+experiments/

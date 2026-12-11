@@ -181,7 +181,7 @@ city_casing_count = (~duplicates_removed['city'].isin(['Bengaluru', 'Delhi', 'Hy
 date_format_count = duplicates_removed['order_ts'].astype(str).str.contains('/').sum()
 consistency_defects = int(text_val_count + city_casing_count + date_format_count)
 
-timestamp_defects = 0
+timestamp_defects = int(((cleaned_orders['order_ts'] < '2026-01-01') | (cleaned_orders['order_ts'] > '2026-04-30 23:59')).sum())
 
 skewness_table = f"""\n### Exploratory Analysis Report (Training Set)
 
@@ -199,13 +199,15 @@ corr_table = """\n#### Top 3 Features Correlated with `delivery_time_min`
 for feat, coeff in top_3_features:
     corr_table += f"| `{feat}` | {coeff:.4f} |\n"
 
+timeliness_str = "None found, 0 rows" if timestamp_defects == 0 else f"{timestamp_defects} rows"    
+
 dq_table = f"""\n#### Data Quality Audit Table (Deduplicated Raw Orders)
 | Dimension | Concrete Defect Found | Affected Rows | Task 2 Cleaning Step |
 | :--- | :--- | :--- | :--- |
 | **Accuracy** | Impossible item counts (equal to 0) or negative distance_km | {accuracy_defects} | Step 4 (Remove impossible values) |
 | **Completeness** | Genuinely missing values (NaN) and text 'NA' placeholder in weather | {completeness_defects} | Step 2 (Standardise strings) |
 | **Consistency** | Order values stored as text ({text_val_count}), non-standard city spelling/casing ({city_casing_count}), and dd/mm/YYYY dates ({date_format_count}) | {consistency_defects} | Step 2 & 3 (Standardise strings & Correct types) |
-| **Timeliness** | Timestamps falling outside 2026-01-01 to 2026-04-30 or in the future | None found, {timestamp_defects} rows | Verified during parsing in Step 3 |
+| **Timeliness** | Timestamps falling outside 2026-01-01 to 2026-04-30 or in the future | {timeliness_str}| Verified during parsing in Step 3 |
 """
 
 full_report = skewness_table + corr_table + dq_table

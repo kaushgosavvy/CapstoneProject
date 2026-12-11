@@ -54,3 +54,23 @@ status
 ------
 ok    
 
+
+## Part E Task 3 — Release Gates Verification
+The 5% minority-class share threshold is configurable and can be relaxed for genuine rare-event domains (such as fraud or sub-1% cancellation regimes) where a naturally low positive rate is expected rather than a data-pipeline defect.
+
+(projenv) PS C:\Users\KaushalGosavi\Desktop\CapstoneProject> python -m mlops.pipeline_gates
+[PASS] Data-Quality Gate
+  - All checks passed (eta_features=36, cancel_features=31, minority_share=0.0654 >= 0.0500).
+[PASS] Model Gate
+  - All checks passed (eta_rmse=4.9583, reduction=66.38%, cancel_pr_auc=0.3294 vs 2x_pos_rate=0.1313).
+[PASS] Output Gate
+  - All checks passed (cancel_labels={0, 1}, eta_min=19.41 > 0, threshold=0.12).
+OVERALL RELEASE GATES: PASS
+(projenv) PS C:\Users\KaushalGosavi\Desktop\CapstoneProject> python -m mlops.pipeline_gates --min-minority-share 0.10
+[FAIL] Data-Quality Gate
+  - Minority-class share 0.0654 is below threshold 0.1000
+[PASS] Model Gate
+  - All checks passed (eta_rmse=4.9583, reduction=66.38%, cancel_pr_auc=0.3294 vs 2x_pos_rate=0.1313).
+[PASS] Output Gate
+  - All checks passed (cancel_labels={0, 1}, eta_min=19.41 > 0, threshold=0.12).
+OVERALL RELEASE GATES: FAIL

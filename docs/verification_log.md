@@ -74,3 +74,37 @@ OVERALL RELEASE GATES: PASS
 [PASS] Output Gate
   - All checks passed (cancel_labels={0, 1}, eta_min=19.41 > 0, threshold=0.12).
 OVERALL RELEASE GATES: FAIL
+
+## Part E Task 4 — Structured Logging & Monitoring:
+P99 latency matters more than average latency because the mean hides tail spikes—if 1% of requests stall for seconds due to cold caches or garbage collection, high-volume users still experience timeouts and degraded checkout flows even when the average looks fast.
+
+Monitoring Summary: {
+  "total_predictions": 0,
+  "total_errors": 0,
+  "cancel_flag_rate_last_100": 0.0,
+  "latency_p50_ms": 0.0,
+  "latency_p95_ms": 0.0,
+  "latency_p99_ms": 0.0
+}
+
+--- 20 Sample Log Lines ---
+{"timestamp": "2026-12-15T14:07:09.169464+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 49.557, "confidence": null, "latency_ms": 135.772}
+{"timestamp": "2026-12-15T14:07:09.191499+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.220674, "latency_ms": 15.353}
+{"timestamp": "2026-12-15T14:07:09.213026+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 58.926, "confidence": null, "latency_ms": 15.853}
+{"timestamp": "2026-12-15T14:07:09.232557+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.007303, "latency_ms": 14.447}
+{"timestamp": "2026-12-15T14:07:09.252579+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 56.587, "confidence": null, "latency_ms": 15.685}
+{"timestamp": "2026-12-15T14:07:09.273643+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.010418, "latency_ms": 15.012}
+{"timestamp": "2026-12-15T14:07:09.294683+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 73.973, "confidence": null, "latency_ms": 15.388}
+{"timestamp": "2026-12-15T14:07:09.314220+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.04496, "latency_ms": 15.018}
+{"timestamp": "2026-12-15T14:07:09.333754+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 63.765, "confidence": null, "latency_ms": 15.598}
+{"timestamp": "2026-12-15T14:07:09.354286+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.079245, "latency_ms": 15.182}
+{"timestamp": "2026-12-15T14:07:09.374306+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 50.719, "confidence": null, "latency_ms": 15.131}
+{"timestamp": "2026-12-15T14:07:09.394837+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.079723, "latency_ms": 14.569}
+{"timestamp": "2026-12-15T14:07:09.415876+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 46.719, "confidence": null, "latency_ms": 15.953}
+{"timestamp": "2026-12-15T14:07:09.435409+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.015032, "latency_ms": 14.538}
+{"timestamp": "2026-12-15T14:07:09.455941+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 60.155, "confidence": null, "latency_ms": 15.681}
+{"timestamp": "2026-12-15T14:07:09.476965+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.022909, "latency_ms": 15.187}
+{"timestamp": "2026-12-15T14:07:09.498010+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 42.499, "confidence": null, "latency_ms": 15.556}
+{"timestamp": "2026-12-15T14:07:09.517046+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.118781, "latency_ms": 14.77}
+{"timestamp": "2026-12-15T14:07:09.538085+00:00", "model_version": "1.0.0", "endpoint": "/predict/eta", "prediction": 43.163, "confidence": null, "latency_ms": 15.457}
+{"timestamp": "2026-12-15T14:07:09.558110+00:00", "model_version": "1.0.0", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.074087, "latency_ms": 14.709} 

@@ -12,6 +12,9 @@ from guardrails.input_guard import check_input
 from guardrails.output_guard import sanitize_output
 from src.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES
 
+import time
+from mlops.monitoring import monitor
+
 ETA_MODEL_NAME = "eta_pipeline"
 ETA_MODEL_VERSION = "1.0.0"
 CANCEL_MODEL_NAME = "cancel_pipeline"
@@ -83,26 +86,48 @@ def info():
 
 @app.post("/predict/eta")
 def predict_eta(req: OrderRequest):
-    df = pd.DataFrame([req.model_dump()])
-    eta_pred = float(ml_state["eta_model"].predict(df)[0])
-    return {
-        "eta_minutes": eta_pred,
-        "model_version": ETA_MODEL_VERSION,
-    }
-
+    start = time.perf_counter()
+    try:
+        df = pd.DataFrame([req.model_dump()])
+        eta = float(ml_state["eta_model"].predict(df)[0])
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        monitor.record_prediction(
+            endpoint="/predict/eta",
+            model_version=ETA_MODEL_VERSION,
+            prediction=round(eta, 3),
+            confidence=None,
+            latency_ms=latency_ms,
+        )
+        return {"eta_minutes": eta, "model_version": ETA_MODEL_VERSION}
+    except Exception:
+        monitor.record_error()
+        raise
 
 @app.post("/predict/cancel-risk")
 def predict_cancel_risk(req: OrderRequest):
-    df = pd.DataFrame([req.model_dump()])
-    prob = float(ml_state["cancel_model"].predict_proba(df)[0, 1])
-    thresh = float(ml_state["cancel_threshold"])
-    return {
-        "cancel_probability": prob,
-        "flag": bool(prob >= thresh),
-        "threshold": thresh,
-        "model_version": CANCEL_MODEL_VERSION,
-    }
-
+    start = time.perf_counter()
+    try:
+        df = pd.DataFrame([req.model_dump()])
+        prob = float(ml_state["cancel_model"].predict_proba(df)[0, 1])
+        threshold = float(ml_state["cancel_threshold"])
+        flag = bool(prob >= threshold)
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        monitor.record_prediction(
+            endpoint="/predict/cancel-risk",
+            model_version=CANCEL_MODEL_VERSION,
+            prediction=int(flag),
+            confidence=round(prob, 6),
+            latency_ms=latency_ms,
+        )
+        return {
+            "cancel_probability": prob,
+            "flag": flag,
+            "threshold": threshold,
+            "model_version": CANCEL_MODEL_VERSION,
+        }
+    except Exception:
+        monitor.record_error()
+        raise
 
 @app.post("/support/ask")
 def support_ask(req: SupportRequest):
@@ -139,3 +164,4 @@ def support_ask(req: SupportRequest):
             "output_guard": out_decision,
         },
     }
+

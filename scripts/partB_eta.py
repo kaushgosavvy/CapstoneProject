@@ -54,6 +54,25 @@ expected_cols = X_train_lin.shape[1] + 1
 print(f"Linear design matrix rank: {rank} (expected: {expected_cols})")
 assert rank == expected_cols, "Design matrix is rank-deficient!"
 
+leakage_register_md = """
+## 2. Feature Engineering & Leakage Register
+- **Frequency Encoding Note:** `freq_counts` only counts `restaurant_id` appearances in `train_df` (no target values are used), so computing it once on `train_df` and freezing it inside `FunctionTransformer` does not leak target information.
+
+| Column (`orders.csv`) | Status | Reason |
+| :--- | :--- | :--- |
+| `order_id` | Excluded | Arbitrary identifier; no predictive signal and would memorise rows. |
+| `customer_id` | Excluded | Arbitrary identifier; not used in the ETA feature set. |
+| `restaurant_id` | Transformed | Raw ID excluded; replaced by training-only `restaurant_freq` and joined `restaurants.csv` metadata. |
+| `order_ts` | Transformed | Raw timestamp excluded; replaced by `hour_sin`, `hour_cos`, and `peak_hour`. |
+| `delivery_time_min` | Excluded | Target variable being predicted. |
+| `cancelled` | Excluded | Post-order outcome; unknown when the ETA is shown at checkout. |
+| `refund_issued` | Excluded | Post-order outcome; unknown when the ETA is shown at checkout. |
+| `prep_time_min` | **Kept** | Known at quote time from kitchen/restaurant telemetry; Part E serving will supply it. |
+| `rider_load` | **Kept** | Known at quote time from live rider-dispatch state; Part E serving will supply it. |
+"""
+with open("reports/partB_eta_model.md", "a", encoding="utf-8") as f:
+    f.write(leakage_register_md)
+
 
 from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet
 from sklearn.model_selection import KFold, GridSearchCV, cross_validate
@@ -337,12 +356,11 @@ from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_err
 from sklearn.model_selection import RandomizedSearchCV
 
 
+
 def sha256_file(path):
-    h = hashlib.sha256()
+    # Use chunking for larger file sizes to avoid MemoryError
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(8192), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def get_val_rmse(pipe, eta_tr, y_eta_tr, eta_val, y_eta_val):

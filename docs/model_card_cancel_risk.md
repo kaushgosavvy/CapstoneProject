@@ -1,0 +1,7 @@
+# Model Card: Cancellation-Risk Classifier (`cancel_pipeline`)
+
+- **Model Details:** Scikit-learn `Pipeline` (`FunctionTransformer(build_features)` + `ColumnTransformer` + Logistic Regression classifier saved in `models/cancel_pipeline.joblib`, version `1.0.0`, paired with cost-tuned threshold `0.12` in `models/cancel_threshold.json`).
+- **Intended Use:** Scores checkout/dispatch cancellation probability (`cancel_probability`) and flags high-risk orders for proactive operational intervention.
+- **Training & Evaluation Data:** `data/train.csv` (`6.54%` positive rate, 626/9,568) and `data/test.csv` (`6.56%` positive rate, 157/2,392). Post-order leakage columns (`refund_issued`, `delivery_time_min`) are strictly excluded.
+- **Performance Metrics:** Test PR-AUC `0.3294` (5.0x the `0.0656` no-skill baseline); at threshold `0.12`, Test Recall is `0.5414`, Precision `0.2478`, and expected business cost is `INR 5,229.93 / 1,000 orders` (vs. `INR 7,324.41` at `0.50`).
+- **Limitations & Ethical Considerations:** Class imbalance causes moderate precision at `0.12`; predictions must drive supportive interventions (kitchen checks, ETA updates) rather than punitive customer blocking, and per-city fairness ratios must be audited regularly.

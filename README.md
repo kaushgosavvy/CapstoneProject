@@ -56,3 +56,11 @@ Local Uvicorn:
 
 ```powershell
 uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Docker:
+
+```powershell
+docker build -t zomato-intelligence-api .
+docker run -d --name zomato-api -p 8000:8000 zomato-intelligence-api
+```

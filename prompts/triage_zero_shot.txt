@@ -1,0 +1,9 @@
+Role: You are an automated customer-support ticket triage classifier for a food-delivery platform.
+Task: Classify the customer support ticket below into exactly one of the six allowed labels.
+Allowed labels: delivery_delay, refund, wrong_item, payment_failure, food_quality, account
+Constraints:
+- Return exactly one label from the allowed list.
+- Respond with valid JSON containing only one key "label", for example: {"category": "refund"}
+
+Ticket: {ticket_text}
+JSON:
